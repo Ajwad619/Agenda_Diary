@@ -1,0 +1,647 @@
+/* ========== RESET & BASE ========== */
+* {
+  box-sizing: border-box; /* Tous les éléments utilisent le modèle de boîte "border-box" */
+  margin: 0; /* Supprime les marges par défaut */
+  padding: 0; /* Supprime les paddings par défaut */
+}
+
+body {
+  font-family: "Inter", sans-serif; /* Police moderne, exactement comme dans les maquettes */
+  background-color: #e6f2ff; /* Fond bleu très clair par défaut (sera changé dynamiquement) */
+  color: #333; /* Couleur du texte par défaut */
+  min-height: 100vh; /* Hauteur minimale = hauteur de l'écran */
+  padding: 20px; /* Espacement autour du contenu */
+}
+
+/* ========== BANNER ========== */
+.banner {
+  width: 100%; /* Largeur totale */
+  height: 130px; /* Hauteur fixe */
+  background-color: #0f2e58; /* Bleu foncé élégant, comme dans les maquettes */
+  color: white; /* Texte blanc */
+  display: flex; /* Utilise Flexbox pour le centrage */
+  justify-content: center; /* Centre horizontalement */
+  align-items: center; /* Centre verticalement */
+  font-size: 16px; /* Taille de police */
+  font-weight: 700; /* Gras */
+  z-index: 100; /* Niveau de superposition (pas nécessaire ici, mais conservé) */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Ombre subtile */
+  margin-bottom: 40px; /* Espacement sous le banner */
+  border-radius: 12px; /* Coins arrondis */
+  overflow: hidden; /* Cache les débordements */
+  text-align: center; /* Texte centré */
+}
+
+/* ========== CONTAINER PRINCIPAL ========== */
+.container {
+  max-width: 1200px; /* Augmentation de la largeur maximale pour accommoder le layout en grille */
+  margin: 0 auto; /* Centré horizontalement */
+  padding: 0; /* Pas de padding supplémentaire */
+}
+
+/* ========== PAGE DE SÉLECTION D'HUMEUR ========== */
+#humeurPage {
+  background-color: rgb(255, 255, 255); /* Fond blanc */
+  border-radius: 16px; /* Coins arrondis */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); /* Ombre douce */
+  padding: 40px; /* Espacement intérieur */
+  text-align: center; /* Texte centré */
+  margin-top: 200px; /* Espacement au-dessus de la carte */
+  width: 100%; /* Largeur totale */
+  max-width: 700px; /* Largeur maximale */
+  margin-left: auto; /* Centre horizontalement */
+  margin-right: auto; /* Centre horizontalement */
+}
+
+#humeurPage h1 {
+  color: #1a365d; /* Bleu foncé */
+  font-size: 28px; /* Taille de police */
+  font-weight: 700; /* Gras */
+  margin-bottom: 16px; /* Espacement en dessous */
+}
+
+#humeurPage p {
+  color: #666; /* Gris clair */
+  font-size: 16px; /* Taille de police */
+  margin-bottom: 32px; /* Espacement en dessous */
+  line-height: 1.5; /* Espacement entre les lignes */
+}
+
+.buttons {
+  display: grid; /* Grid pour la grille */
+  grid-template-columns: 1fr 1fr; /* Deux colonnes égales */
+  gap: 16px; /* Espacement entre les boutons */
+}
+
+.humeur-btn {
+  padding: 16px 20px; /* Espacement intérieur */
+  border: 2px solid #e0e0e0; /* Bordure fine */
+  border-radius: 12px; /* Coins arrondis */
+  background-color: white; /* Fond blanc */
+  color: #333; /* Texte noir */
+  font-size: 18px; /* Taille de police */
+  font-weight: 600; /* Semi-gras */
+  cursor: pointer; /* Curseur main au survol */
+  transition: all 0.2s ease; /* Animation fluide */
+  display: flex; /* Alignement interne */
+  align-items: center; /* Centre verticalement */
+  justify-content: center; /* Centre horizontalement */
+  gap: 8px; /* Espacement entre émoji et texte */
+}
+
+.humeur-btn:hover {
+  transform: translateY(-2px); /* Monte légèrement */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Ombre plus forte */
+  border-color: #ccc; /* Bordure plus foncée */
+}
+
+.humeur-btn.good {
+  border-color: #209142;
+  color: #209142;
+}
+.humeur-btn.sad {
+  border-color: #6c757d;
+  color: #6c757d;
+}
+.humeur-btn.angry {
+  border-color: #dc3545;
+  color: #dc3545;
+}
+.humeur-btn.dontknow {
+  border-color: #ffc107;
+  color: #c99e1d;
+}
+
+/* ========== PAGE D'AGENDA ========== */
+#agendaPage {
+  background-color: white; /* Fond blanc pour la carte principale */
+  border-radius: 16px; /* Coins arrondis */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); /* Ombre douce */
+  padding: 30px; /* Espacement intérieur */
+  margin-top: 20px; /* Espacement au-dessus de la carte */
+  width: 100%; /* Prend toute la largeur disponible */
+  max-width: 1200px; /* Augmentation de la largeur maximale pour le layout en grille */
+  margin-left: auto; /* Centre horizontalement */
+  margin-right: auto; /* Centre horizontalement */
+}
+
+#agendaPage h1 {
+  text-align: center; /* Centre le titre */
+  color: #1a365d; /* Bleu foncé pour le titre */
+  font-size: 32px; /* Augmentation de la taille pour correspondre à l'image */
+  font-weight: 700; /* Gras */
+  margin-bottom: 8px; /* Espacement en dessous */
+  letter-spacing: 1px; /* Espacement des lettres pour un effet plus imposant */
+}
+
+#date {
+  text-align: center; /* Centre la date */
+  color: #666; /* Gris pour la date */
+  font-size: 16px; /* Taille de police */
+  margin-bottom: 24px; /* Espacement en dessous */
+}
+
+.humeur-indicator {
+  display: flex; /* Utilise Flexbox */
+  justify-content: center; /* Centre horizontalement */
+  align-items: center; /* Centre verticalement */
+  gap: 12px; /* Espacement entre les éléments */
+  margin-bottom: 32px; /* Espacement en dessous */
+  padding: 16px; /* Espacement intérieur */
+  background-color: #a8d8ea; 
+  border-radius: 12px; /* Coins arrondis */
+  border: none; /* Suppression de la bordure pour correspondre à l'image */
+  color: white; /* Texte blanc sur fond orange */
+  font-weight: 600; /* Texte en gras */
+}
+
+.humeur-indicator span {
+  font-weight: 600; /* Semi-gras */
+  color: white; /* Blanc pour contraster avec le fond orange */
+}
+
+.humeur-indicator button {
+  padding: 8px 16px; /* Espacement intérieur */
+  background-color: rgba(13, 29, 63, 0.2);
+  color: white; /* Texte blanc */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* Bordure blanche semi-transparente */
+  border-radius: 8px; /* Coins arrondis */
+  cursor: pointer; /* Curseur main */
+  font-size: 14px; /* Taille de police */
+  font-weight: 500; /* Semi-gras */
+}
+
+.humeur-indicator button:hover {
+  background-color: rgba(8, 16, 61, 0.3);
+}
+
+/* ========== LAYOUT PRINCIPAL EN GRILLE ========== */
+.main-grid {
+  display: grid; /* Utilisation de CSS Grid pour reproduire le layout de l'image */
+  grid-template-columns: 2fr 1fr; /* Colonne gauche plus large (emploi du temps), colonne droite plus petite (sidebar) */
+  grid-template-rows: auto auto auto; /* Trois rangées : notes d'hier, contenu principal, notes du bas */
+  gap: 20px; /* Espacement entre les sections */
+  margin-bottom: 32px; /* Espacement avant la navigation */
+}
+
+/* Notes de la journée d'hier - prend toute la largeur en haut */
+#notesHier {
+  grid-column: 1 / -1; /* Prend toute la largeur de la grille */
+  background-color: #f8f9fa; /* Fond gris clair */
+  padding: 20px; /* Espacement intérieur */
+  border-radius: 12px; /* Coins arrondis */
+  border: 1px solid #e0e0e0; /* Bordure fine */
+}
+
+/* Emploi du temps - colonne de gauche, section principale */
+#emploiTemps {
+  grid-column: 1; /* Première colonne */
+  grid-row: 2; /* Deuxième rangée */
+  background-color: white; /* Fond blanc */
+  padding: 24px; /* Espacement intérieur généreux */
+  border-radius: 12px; /* Coins arrondis */
+  border: 1px solid #e0e0e0; /* Bordure fine */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Ombre légère */
+}
+
+/* Sidebar droite contenant "Ne pas oublier" et "Pour demain" */
+.sidebar {
+  grid-column: 2; /* Deuxième colonne */
+  grid-row: 2; /* Deuxième rangée */
+  display: flex; /* Flexbox pour empiler verticalement */
+  flex-direction: column; /* Direction verticale */
+  gap: 20px; /* Espacement entre les sections */
+}
+
+/* Section "Ne pas oublier" - fond orange comme dans l'image */
+#nePasOublier {
+  background-color: #5b78ad; /* Couleur orange de l'image de référence */
+  color: white; /* Texte blanc pour contraster */
+  padding: 20px; /* Espacement intérieur */
+  border-radius: 12px; /* Coins arrondis */
+  border: none; /* Pas de bordure */
+  flex: 1; /* Prend l'espace disponible */
+}
+
+/* Section "Pour demain" - fond bleu clair comme dans l'image */
+#pourDemain {
+  background-color: #a8d8ea; /* Couleur bleu clair de l'image de référence */
+  color: #333; /* Texte foncé */
+  padding: 20px; /* Espacement intérieur */
+  border-radius: 12px; /* Coins arrondis */
+  border: none; /* Pas de bordure */
+  flex: 1; /* Prend l'espace disponible */
+}
+
+/* Section Notes - prend toute la largeur en bas */
+#notes {
+  grid-column: 1 / -1; /* Prend toute la largeur de la grille */
+  grid-row: 3; /* Troisième rangée */
+  background-color: white; /* Fond blanc */
+  padding: 20px; /* Espacement intérieur */
+  border-radius: 12px; /* Coins arrondis */
+  border: 1px solid #e0e0e0; /* Bordure fine */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Ombre légère */
+}
+
+/* ========== SECTIONS ========== */
+section {
+  margin-bottom: 24px; /* Espacement en dessous de chaque section */
+  padding: 20px; /* Espacement intérieur */
+  border-radius: 12px; /* Coins arrondis */
+  border: 1px solid #e0e0e0; /* Bordure fine */
+  background-color: white; /* Fond blanc */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); /* Ombre très légère */
+}
+
+section h2,
+#emploiTemps h2,
+#nePasOublier h2,
+#pourDemain h2,
+#notes h2,
+#notesHier h2 {
+  margin: 0 0 16px 0; /* Pas de marge en haut, 16px en bas */
+  font-size: 20px; /* Augmentation de la taille pour plus d'impact */
+  font-weight: 700; /* Plus gras pour correspondre à l'image */
+  color: inherit; /* Hérite de la couleur du parent (blanc pour les sections colorées) */
+  display: flex; /* Utilise Flexbox */
+  align-items: center; /* Centre verticalement */
+  gap: 8px; /* Espacement entre icône et texte */
+}
+
+/* Couleur spécifique pour les titres sur fond blanc */
+#emploiTemps h2,
+#notes h2,
+#notesHier h2 {
+  color: #1a365d; /* Bleu foncé pour les sections à fond blanc */
+}
+
+/* ========== NOUVELLES COULEURS DYNAMIQUES SELON L'HUMEUR (CIBLÉES SUR #agendaPage) ========== */
+/* NOTE : on n'applique plus les thèmes au body, uniquement à #agendaPage pour éviter de
+   modifier l'apparence de index.html */ 
+
+/* === Good === */
+#agendaPage.theme-good { background-color: #e9f8ef; } /* added: fond doux mint pour l'agenda */
+#agendaPage.theme-good .ne-pas-oublier { background-color: #1fa65a; } /* added: couleur principale bonne humeur */
+#agendaPage.theme-good .ne-pas-oublier { color: white; } /* added: texte blanc pour contraste */
+#agendaPage.theme-good .humeur-indicator { background-color: #1fa65a; } /* added: ind. humeur en vert */
+#agendaPage.theme-good .humeur-indicator span { color: white; } /* added: emoji/texte en blanc */
+#agendaPage.theme-good .pour-demain { background-color: #1fa65a; } /* added: pour demain en vert */
+#agendaPage.theme-good .pour-demain { color: white; } /* added: texte blanc pour contraste */
+#agendaPage.theme-good .rappel-item,
+#agendaPage.theme-good .pour-demain-item { background-color: #e9f8ef; border: 1px solid #1fa65a; color: #1a1a1a; } /* inputs dynamiques */
+
+
+/* === Sad === */
+#agendaPage.theme-sad { background-color: #eef4ff; } /* added: fond doux bleu */
+#agendaPage.theme-sad .ne-pas-oublier { background-color: #4b6cb7; } /* added: bleu soutenu pour la section */
+#agendaPage.theme-sad .ne-pas-oublier { color: white; } /* added: texte blanc pour contraste */
+#agendaPage.theme-sad .humeur-indicator { background-color: #4b6cb7; } /* added: ind. humeur bleu */
+#agendaPage.theme-sad .humeur-indicator span { color: white; } /* added: emoji/texte en blanc */
+#agendaPage.theme-sad .pour-demain { background-color: #4b6cb7; } /* added: pour demain bleu */
+#agendaPage.theme-sad .pour-demain { color: white; } /* added: texte blanc pour contraste */
+#agendaPage.theme-sad .rappel-item,
+#agendaPage.theme-sad .pour-demain-item { background-color: #eef4ff; border: 1px solid #4b6cb7; color: #1a1a1a; } /* inputs dynamiques */
+
+/* === Angry === */
+#agendaPage.theme-angry { background-color: #fff1f0; } /* added: fond rose pâle */
+#agendaPage.theme-angry .ne-pas-oublier { background-color: #d64545; } /* added: rouge doux */
+#agendaPage.theme-angry .ne-pas-oublier { color: white; } /* added: texte blanc pour contraste */
+#agendaPage.theme-angry .humeur-indicator { background-color: #d64545; } /* added: ind. humeur rouge */
+#agendaPage.theme-angry .humeur-indicator span { color: white; } /* added: emoji/texte en blanc */
+#agendaPage.theme-angry .pour-demain { background-color: #d64545; } /* added: pour demain rouge */
+#agendaPage.theme-angry .pour-demain { color: white; } /* added: texte blanc pour contraste */
+#agendaPage.theme-angry .rappel-item,
+#agendaPage.theme-angry .pour-demain-item { background-color: #fff1f0; border: 1px solid #d64545; color: #1a1a1a; } /* inputs dynamiques */
+
+/* === Dontknow === */
+#agendaPage.theme-dontknow { background-color: #fff8e6; } /* added: fond beige doux */
+#agendaPage.theme-dontknow .ne-pas-oublier { background-color: #d49f1a; } /* added: doré */
+#agendaPage.theme-dontknow .ne-pas-oublier { color: #1a1a1a; } /* added: texte foncé pour contraste */
+#agendaPage.theme-dontknow .humeur-indicator { background-color: #d49f1a; } /* added: ind. humeur doré */
+#agendaPage.theme-dontknow .humeur-indicator span { color: #1a1a1a; } /* added: emoji/texte foncé */
+#agendaPage.theme-dontknow .pour-demain { background-color: #d49f1a; } /* added: pour demain doré */
+#agendaPage.theme-dontknow .pour-demain { color: #1a1a1a; } /* added: texte foncé pour contraste */
+#agendaPage.theme-dontknow .rappel-item,
+#agendaPage.theme-dontknow .pour-demain-item { background-color: #fff8e6; border: 1px solid #d49f1a; color: #1a1a1a; } /* inputs dynamiques */
+
+/* ========== TEXTAREAS ========== */
+textarea {
+  width: 100%; /* Largeur totale */
+  padding: 12px 16px; /* Espacement intérieur */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* Bordure semi-transparente pour les sections colorées */
+  border-radius: 8px; /* Coins arrondis */
+  font-family: inherit; /* Hérite de la police du parent */
+  font-size: 14px; /* Taille de police */
+  line-height: 1.5; /* Espacement entre les lignes */
+  resize: vertical; /* Redimensionnable verticalement */
+  margin-top: 8px; /* Espacement au-dessus */
+  background-color: rgba(255, 255, 255, 0.9); /* Fond blanc semi-transparent */
+  color: #333; /* Texte foncé pour la lisibilité */
+  min-height: 100px; /* Hauteur minimale pour un meilleur aspect */
+}
+
+/* Style spécifique pour les textareas dans les sections colorées */
+#nePasOublier textarea {
+  background-color: rgba(255, 255, 255, 0.95); /* Fond blanc presque opaque */
+  border: 1px solid rgba(255, 255, 255, 0.5); /* Bordure blanche semi-transparente */
+}
+
+#pourDemain textarea {
+  background-color: rgba(255, 255, 255, 0.8); /* Fond blanc semi-transparent */
+  border: 1px solid rgba(255, 255, 255, 0.7); /* Bordure blanche semi-transparente */
+}
+
+textarea:focus {
+  outline: none; /* Supprime le contour par défaut */
+  border-color: #0f2e58; /* Bordure bleu foncé au focus */
+  box-shadow: 0 0 0 3px rgba(15, 46, 88, 0.1); /* Ombre subtile */
+  background-color: white; /* Fond blanc complet au focus */
+}
+
+/* ========== NAVIGATION ========== */
+
+/* Conteneur des boutons de navigation (Jour précédent, Jour suivant) */
+.navigation {
+  display: flex; /* Utilise Flexbox */
+  justify-content: space-between; /* Espace les boutons uniformément */
+  align-items: center; /* Centre verticalement */
+  margin-top: 32px; /* Espacement au-dessus de la navigation */
+  gap: 12px; /* Espacement entre les boutons */
+}
+
+/* Style des boutons de navigation */
+.navigation button {
+  flex: 1; /* Chaque bouton prend la même largeur */
+  padding: 14px 20px; /* Espacement intérieur */
+  border: none; /* Supprime la bordure par défaut */
+  border-radius: 10px; /* Coins arrondis */
+  font-size: 16px; /* Taille de police */
+  font-weight: 600; /* Semi-gras */
+  cursor: pointer; /* Change le curseur en main au survol */
+  transition: all 0.2s ease; /* Animation fluide pour les effets */
+  min-width: 0; /* Permet aux boutons de rétrécir sur petits écrans */
+}
+
+/* Couleurs spécifiques pour les boutons latéraux */
+#jourPrecedent,
+#jourSuivant {
+  background-color: #0f2e58; /* Fond bleu foncé */
+  color: white; /* Texte blanc */
+}
+
+/* Effet au survol des boutons de navigation */
+#jourPrecedent:hover,
+#jourSuivant:hover {
+  background-color: #0a2342; /* Fond bleu plus foncé */
+  transform: translateY(-2px); /* Lève légèrement le bouton */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Ombre plus forte */
+}
+
+/* ========== BOUTON "REVENIR À AUJOURD'HUI" ========== */
+
+/* Style du bouton "Revenir à aujourd'hui" (caché par défaut) */
+#aujourdHui {
+  display: none; /* Caché par défaut (affiché via JavaScript si besoin) */
+  padding: 14px 20px; /* Espacement intérieur */
+  border: none; /* Supprime la bordure par défaut */
+  border-radius: 10px; /* Coins arrondis */
+  background-color: #6c757d; /* Fond gris foncé */
+  color: white; /* Texte blanc */
+  font-size: 16px; /* Taille de police */
+  font-weight: 600; /* Semi-gras */
+  cursor: pointer; /* Change le curseur en main au survol */
+  transition: all 0.2s ease; /* Animation fluide */
+  /*margin-top: 12px; /* Espacement au-dessus du bouton */
+  min-width: 0;
+  flex: 1; /* Prend toute la largeur disponible */
+}
+
+/* Effet au survol du bouton "Revenir à aujourd'hui" */
+#aujourdHui:hover {
+  background-color: #5a6268; /* Fond gris plus foncé */
+  transform: translateY(-2px); /* Lève légèrement le bouton */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Ombre plus forte */
+}
+
+/* ========== EMPLOI DU TEMPS ========== */
+
+/* Conteneur des créneaux horaires (8h-9h, 9h-10h, etc.) */
+#creneaux {
+  display: grid; /* Utilise CSS Grid */
+  grid-template-columns: 1fr; /* Une seule colonne pour un affichage vertical comme dans l'image */
+  gap: 8px; /* Espacement réduit entre les créneaux */
+}
+
+/* Style de chaque créneau horaire */
+.creneau {
+  display: flex; /* Flexbox pour aligner horizontalement heure et input */
+  align-items: center; /* Alignement vertical centré */
+  padding: 12px 16px; /* Espacement intérieur ajusté */
+  border: none; /* Suppression de la bordure pour un look plus clean */
+  border-bottom: 1px solid #e0e0e0; /* Ligne de séparation en bas */
+  background-color: transparent; /* Fond transparent */
+  gap: 16px; /* Espacement entre l'heure et l'input */
+}
+
+/* Label du créneau (ex: "8h-9h") */
+.creneau label {
+  display: block; /* Affiche en bloc */
+  margin: 0; /* Suppression des marges */
+  font-weight: 600; /* Plus gras */
+  color: #333; /* Couleur noire */
+  min-width: 80px; /* Largeur minimale pour aligner les inputs */
+  font-size: 14px; /* Taille de police ajustée */
+}
+
+/* Champ de saisie du créneau */
+.creneau input[type="text"] {
+  flex: 1; /* Prend tout l'espace disponible */
+  padding: 8px 12px; /* Espacement intérieur */
+  border: none; /* Suppression de la bordure */
+  border-bottom: 1px solid #ddd; /* Ligne de soulignement */
+  background-color: transparent; /* Fond transparent */
+  font-size: 14px; /* Taille de police */
+  outline: none; /* Suppression du contour au focus */
+}
+
+/* Style au focus de l'input */
+.creneau input[type="text"]:focus {
+  border-bottom-color: #0f2e58; /* Ligne bleue au focus */
+}
+
+/* Case à cocher (apparaît après validation) */
+.creneau .task-checkbox {
+  margin-left: 12px; /* Espacement à gauche de la case */
+  display: none; /* Cachée par défaut (affichée via JavaScript après saisie) */
+}
+
+/* Style du créneau quand la tâche est marquée comme "faite" */
+.creneau.done {
+  background-color: rgba(40, 167, 69, 0.1); /* Fond vert très clair */
+  border-bottom-color: #28a745; /* Ligne verte */
+}
+
+/* Style du label quand la tâche est "faite" */
+.creneau.done label {
+  text-decoration: line-through; /* Texte barré */
+  color: #6c757d; /* Couleur grise */
+}
+
+/* Style de l'input quand la tâche est "faite" */
+.creneau.done input[type="text"] {
+  text-decoration: line-through; /* Texte barré */
+  color: #6c757d; /* Couleur grise */
+}
+
+/* Styles pour les conteneurs des champs dynamiques */
+.rappels-container, .pour-demain-container {
+    font-family: "Inter", sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+/* Styles pour les inputs dynamiques individuels */
+.rappel-item, .pour-demain-item {
+    font-family: "Inter", sans-serif;
+    width: 100%; 
+    padding: 8px; 
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: white;
+    box-sizing: border-box;
+}
+
+/* Focus sur les inputs */
+.rappel-item:focus, .pour-demain-item:focus {
+    font-family: "Inter", sans-serif;
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 3px rgba(0, 123, 255, 0.3);
+}
+
+/* Styles pour les boutons Ajouter et Supprimer */
+.btn-ajouter {
+    font-family: "Inter", sans-serif;
+    padding: 6px 12px;
+    background-color: #97b3bb;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.btn-ajouter:hover {
+    background-color:  rgba(0, 0, 0, 0.1); /* Vert au survol */
+}
+
+.btn-supprimer {
+  font-family: "Inter", sans-serif;
+  padding: 6px 12px; /* Plus petit que .btn-ajouter */
+  background-color: #97b3bb; /* Rouge pour signaler la suppression */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  min-width: 0;
+}
+
+.btn-supprimer:hover {
+  background-color: #c82333; /* Rouge plus foncé au survol */
+}
+
+/* ========== btn-group : positionner Ajouter à gauche et Supprimer à droite ========== */ 
+.btn-group {                                   /* ajouté: wrapper flex pour garder les boutons sur la même ligne */ 
+  display: flex;                                /* ajouté: mise en ligne en flex */ 
+  justify-content: space-between;               /* ajouté: espace entre (ajouter à gauche, supprimer à droite) */ 
+  align-items: center;                           /* ajouté: alignement vertical centré */ 
+  gap: 12px;                                     /* ajouté: espacement entre boutons */ 
+  margin-top: 8px;                               /* ajouté: petit espacement au-dessus du groupe */ 
+}                                                /* fin .btn-group */ 
+
+.btn-group .btn-ajouter {                        /* ajouté: ciblage bouton ajouter dans le groupe */ 
+  order: 1;                                      /* ajouté: garde l'ajouter en premier (gauche) */ 
+  display: inline-block;                         /* ajouté: s'assurer que le bouton s'affiche inline */ 
+}                                                /* fin .btn-ajouter */ 
+
+.btn-group .btn-supprimer, .btn-group .btn-remove { /* ajouté: ciblage bouton supprimer (plusieurs variantes possibles) */ 
+  order: 2;                                      /* ajouté: mettre la suppression en dernier (droite) */ 
+  display: inline-block;                         /* ajouté: s'assurer que le bouton s'affiche inline */ 
+}                                                /* fin btn-supprimer */
+
+/* ========== btn-add et btn-remove ========== */
+.btn-add {
+  font-family: "Inter", sans-serif;
+  padding: 10px 16px;
+  background-color: #0f2e58;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-add:hover {
+  background-color: #0a2342;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-remove {
+  font-family: "Inter", sans-serif;
+  padding: 10px 16px;
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-remove:hover {
+  background-color: #5a6268;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ========== #ajouterCreneau ========== */
+#ajouterCreneau {
+  margin-top: 16px;
+  padding: 10px 16px;
+  background-color: #0f2e58;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+#ajouterCreneau:hover {
+  background-color: #0a2342;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-supprimer-creneau {
+  background: #ff4d4d;
+  border: none;
+  color: white;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.btn-supprimer-creneau:hover {
+  background: #d93636;
+}

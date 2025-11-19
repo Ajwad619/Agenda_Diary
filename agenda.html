@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Agenda - Diary</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="banner">
+    <h1>Diary<span style="color: #fff; margin-left: 10px;">📅</span>, Votre Agenda Personnalisé <span class="emoji">☀️</span></h1>
+  </div>
+
+  <div class="container">
+    <div id="agendaPage">
+      <h1>PLANNING DU JOUR</h1>
+      <p id="date">Chargement...</p>
+
+      <div class="humeur-indicator">
+        <span>HUMEUR:</span>
+        <span id="emoji"></span>
+        <button id="changerHumeur">Changer d'humeur</button>
+      </div>
+
+      <div class="main-grid">
+        <div id="notesHier">
+          <h2>📝 Notes de la journée d'hier</h2>
+          <div id="notesHierContent">Aucune note pour hier.</div>
+        </div>
+
+        <div id="emploiTemps">
+          <h2>⭐ Emploi du temps</h2>
+          <div id="creneaux"></div>
+          <button id="ajouterCreneau" class="btn-add">+ Ajouter un créneau</button>
+        </div>
+
+        <div class="sidebar">
+          <div id="nePasOublier" class="ne-pas-oublier">
+            <h2>💎 Ne pas oublier</h2>
+            <div class="rappels-container" id="rappelsContainer"></div>
+            <div class="btn-group">
+              <button id="ajouterRappel" class="btn-add btn-ajouter">+ Ajouter</button>
+              <button id="supprimerRappel" class="btn-remove btn-supprimer" style="display: none;">- Supprimer</button>
+            </div>
+          </div>
+
+          <div id="pourDemain" class="pour-demain">
+            <h2>🔮 Pour demain</h2>
+            <div class="pour-demain-container" id="pourDemainContainer"></div>
+            <div class="btn-group">
+              <button id="ajouterPourDemain" class="btn-add btn-ajouter">+ Ajouter</button>
+              <button id="supprimerPourDemain" class="btn-remove btn-supprimer" style="display: none;">- Supprimer</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="notes">
+          <h2>📝 Notes</h2>
+          <textarea id="notesInput" placeholder="Vos notes libres pour la journée..."></textarea>
+        </div>
+      </div>
+
+      <div class="navigation">
+        <button id="jourPrecedent">← Jour précédent</button>
+        <button id="aujourdHui" style="display: none;">🏠 Revenir à aujourd'hui</button>
+        <button id="jourSuivant">Jour suivant →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="agenda.js"></script>
+</body>
+</html>

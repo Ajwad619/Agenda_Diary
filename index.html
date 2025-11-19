@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Diary - Sélection d'humeur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="banner">
+    <h1>Bonjour, bienvenue sur Diary <span class="emoji">📅</span>, votre agenda virtuel ! <span class="emoji">☀️</span></h1>
+  </div>
+
+  <div id="humeurPage">
+    <div class="card">
+      <h2>Alors, comment vous sentez-vous aujourd'hui ?</h2>
+      <p>Sélectionnez votre humeur pour personnaliser votre agenda.</p>
+      <div class="buttons">
+        <button class="humeur-btn good" data-humeur="good">😊 Good</button>
+        <button class="humeur-btn sad" data-humeur="sad">😔 Sad</button>
+        <button class="humeur-btn angry" data-humeur="angry">😡 Angry</button>
+        <button class="humeur-btn dontknow" data-humeur="dontknow">😐 I don't know</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
