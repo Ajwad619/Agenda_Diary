@@ -392,17 +392,50 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // === AJOUTER CRÉNEAU ===
-  const btnAjouterCreneau = document.getElementById("ajouterCreneau");
-  if (btnAjouterCreneau) {
-    btnAjouterCreneau.addEventListener("click", () => {
-      const h = prompt("Nouvel horaire (ex : 14h ou 14h30)");
-      const startMin = parseTimeStringToMinutes(h);
-      if (startMin === null) return alert("Horaire invalide");
-
-      creerCreneau(currentDate, startMin, startMin + 60);
+  // === AJOUTER UN RAPPEL ===
+  const btnAjouterRappel = document.getElementById("ajouterRappel");
+  if (btnAjouterRappel) {
+    btnAjouterRappel.addEventListener("click", () => {
+      ajouterChampRappel();
       saveDataForDate(currentDate);
     });
   }
+  
+  // === AJOUTER POUR DEMAIN ===
+  const btnAjouterPourDemain = document.getElementById("ajouterPourDemain");
+  if (btnAjouterPourDemain) {
+    btnAjouterPourDemain.addEventListener("click", () => {
+      ajouterChampPourDemain();
+      saveDataForDate(currentDate);
+    });
+  }
+
+  // === SUPPRIMER UN RAPPEL ===
+  const btnSupprimerRappel = document.getElementById("supprimerRappel");
+  if (btnSupprimerRappel) {
+    btnSupprimerRappel.addEventListener("click", () => {
+      const container = document.getElementById("rappelsContainer");
+      if (container && container.lastChild) {
+        container.removeChild(container.lastChild);
+        updateDeleteVisibility('rappelsContainer', 'supprimerRappel');
+        saveDataForDate(currentDate);
+      }
+    });
+  }
+  
+  // === SUPPRIMER POUR DEMAIN ===
+  const btnSupprimerPourDemain = document.getElementById("supprimerPourDemain");
+  if (btnSupprimerPourDemain) {
+    btnSupprimerPourDemain.addEventListener("click", () => {
+      const container = document.getElementById("pourDemainContainer");
+      if (container && container.lastChild) {
+        container.removeChild(container.lastChild);
+        updateDeleteVisibility('pourDemainContainer', 'supprimerPourDemain');
+        saveDataForDate(currentDate);
+      }
+    });
+  }
+
+
 
 }); // fin DOMContentLoaded
